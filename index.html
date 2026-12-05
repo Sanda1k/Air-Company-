@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aerropulse — Авиабилеты и перелёты</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Aerropulse</a>
+      <nav class="nav">
+        <a href="#search">Поиск рейсов</a>
+        <a href="#destinations">Направления</a>
+        <a href="#advantages">Преимущества</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="search" class="hero">
+      <div class="container">
+        <h1>Путешествуйте с комфортом вместе с Aerropulse</h1>
+        <p class="hero-subtitle">Прямые и стыковочные рейсы по популярным направлениям</p>
+
+        <form id="search-form" class="search-form">
+          <div class="form-group">
+            <label for="from-city">Откуда</label>
+            <input type="text" id="from-city" placeholder="Москва" required>
+          </div>
+
+          <button type="button" id="swap-btn" class="swap-btn" title="Поменять города местами">⇄</button>
+
+          <div class="form-group">
+            <label for="to-city">Куда</label>
+            <input type="text" id="to-city" placeholder="Сочи" required>
+          </div>
+
+          <div class="form-group">
+            <label for="flight-date">Дата вылета</label>
+            <input type="date" id="flight-date" required>
+          </div>
+
+          <button type="submit" class="btn-primary">Найти билеты</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="search-results" class="section container hidden">
+      <h2>Найденные рейсы</h2>
+      <div id="flights-list" class="cards-grid"></div>
+    </section>
+
+    <section id="destinations" class="section container">
+      <h2>Популярные направления</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Москва — Сочи</h3>
+          <p class="card-info">В пути: 3 ч 50 мин • Прямой рейс</p>
+          <p class="card-price">от 5 400 ₽</p>
+          <button type="button" class="btn-secondary book-btn" data-route="Москва — Сочи" data-price="5 400 ₽">Выбрать билет</button>
+        </article>
+
+        <article class="card">
+          <h3>Москва — Санкт-Петербург</h3>
+          <p class="card-info">В пути: 1 ч 30 мин • Прямой рейс</p>
+          <p class="card-price">от 3 200 ₽</p>
+          <button type="button" class="btn-secondary book-btn" data-route="Москва — Санкт-Петербург" data-price="3 200 ₽">Выбрать билет</button>
+        </article>
+
+        <article class="card">
+          <h3>Казань — Стамбул</h3>
+          <p class="card-info">В пути: 4 ч 55 мин • Прямой рейс</p>
+          <p class="card-price">от 14 800 ₽</p>
+          <button type="button" class="btn-secondary book-btn" data-route="Казань — Стамбул" data-price="14 800 ₽">Выбрать билет</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="advantages" class="section container">
+      <h2>Почему выбирают Aerropulse</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Честная цена</h3>
+          <p>Стоимость билета фиксируется сразу без скрытых сборов при оплате.</p>
+        </div>
+        <div class="card">
+          <h3>Удобное расписание</h3>
+          <p>Утренние и вечерние вылеты для деловых поездок и отпуска.</p>
+        </div>
+        <div class="card">
+          <h3>Поддержка 24/7</h3>
+          <p>Поможем обменять билет или уточнить статус рейса в любое время.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Aerropulse. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <div id="booking-modal" class="modal hidden">
+    <div class="modal-content">
+      <button type="button" id="close-modal" class="modal-close">×</button>
+      <h3>Бронирование билета</h3>
+      <p id="modal-route-info"></p>
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="passenger-name">Имя и фамилия пассажира</label>
+          <input type="text" id="passenger-name" placeholder="Иван Иванов" required>
+        </div>
+        <button type="submit" class="btn-primary">Подтвердить бронь</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
